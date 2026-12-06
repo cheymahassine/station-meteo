@@ -1,11 +1,14 @@
 package com.stationmeteo.station_meteo.model;
 
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+@Entity
 public class Capteur {
 
+    @Id
     @NotBlank(message = "L'identifiant est obligatoire (ex: C01)")
     @Pattern(regexp = "^[A-Z0-9]{2,10}$", message = "L'identifiant doit contenir 2 à 10 majuscules/chiffres (ex: C01)")
     private String id;
@@ -19,7 +22,8 @@ public class Capteur {
 
     private boolean actif = true;
 
-    // On stocke l'emplacement rattaché au capteur
+    @ManyToOne
+    @JoinColumn(name = "emplacement_id")
     private Emplacement emplacement;
 
     public Capteur() {
@@ -33,7 +37,6 @@ public class Capteur {
         this.emplacement = emplacement;
     }
 
-    // Getters et Setters
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
 

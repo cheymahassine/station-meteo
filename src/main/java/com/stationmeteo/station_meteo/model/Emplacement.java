@@ -1,21 +1,25 @@
 package com.stationmeteo.station_meteo.model;
 
+import jakarta.persistence.*;
+
+@Entity
 public class Emplacement {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String nom;
     private String description;
 
     public Emplacement() {
     }
 
-    public Emplacement(Long id, String nom, String description) {
-        this.id = id;
+    public Emplacement(String nom, String description) {
         this.nom = nom;
         this.description = description;
     }
 
-    // Getters et Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
